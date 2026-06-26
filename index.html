@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Live Oak Bank — Springer Studios</title>
+<style>
+  /* ---------- FONTS ---------- */
+  @font-face{font-family:'Druk Text';src:url('assets/fonts/DrukText-Medium-Web.woff2') format('woff2');font-weight:500;font-style:normal;font-display:block;}
+  @font-face{font-family:'FS Koopman';src:url('assets/fonts/FSKoopmanWeb-Regular.woff2') format('woff2');font-weight:400;font-display:block;}
+  @font-face{font-family:'FS Koopman';src:url('assets/fonts/FSKoopmanWeb-Medium.woff2') format('woff2');font-weight:500;font-display:block;}
+  @font-face{font-family:'FS Koopman';src:url('assets/fonts/FSKoopmanWeb-Bold.woff2') format('woff2');font-weight:700;font-display:block;}
+  @font-face{font-family:'FS Koopman';src:url('assets/fonts/FSKoopmanWeb-Black.woff2') format('woff2');font-weight:900;font-display:block;}
+
+  /* ---------- TOKENS ---------- */
+  :root{
+    --indigo:#1C0E52; --iris:#371CA1; --iris-mid:#624DB4; --green:#1ECD7D; --green-dk:#00A970;
+    --saddle:#C17B42; --oak:#E8DCC1; --cloud:#F6F4EF; --white:#fff;
+    --tdef:#242627; --tmid:#42484A; --tsub:#5B5C5D; --line:#D7D2EC;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;background:#0d0729;overflow:hidden;}
+  body{font-family:'FS Koopman',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+
+  /* ---------- STAGE ---------- */
+  #stage{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:center center;}
+  .slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none;}
+  .slide.active{display:block;}
+  .bg-indigo{background:var(--indigo);} .bg-cloud{background:var(--cloud);}
+  .bg-iris{background:var(--iris-mid);} .bg-white{background:var(--white);}
+
+  /* generic absolute element */
+  .el{position:absolute;}
+  .druk{font-family:'Druk Text',Impact,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1;}
+  .k{font-family:'FS Koopman',sans-serif;}
+
+  /* eyebrow pill */
+  .eyebrow{position:absolute;left:90px;top:74px;display:inline-flex;align-items:center;height:39px;padding:0 16px;border-radius:150px;
+    font-family:'FS Koopman';font-weight:700;font-size:13px;letter-spacing:.10em;color:var(--indigo);background:var(--white);}
+  .slide.bg-white .eyebrow{background:var(--indigo);color:var(--white);}
+  .eyebrow i{color:var(--green);font-style:normal;margin:0 .5em;font-weight:700;}
+
+  /* anim base */
+  .an,.gi{will-change:transform,opacity;}
+
+  /* ---------- SLIDE 1 TITLE ---------- */
+  #s1 .wm{position:absolute;left:617px;top:0;width:1303px;height:1080px;object-fit:contain;}
+  #s1 .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:720px;}
+
+  /* ---------- columns / lists ---------- */
+  .num{font-family:'Druk Text';font-weight:500;color:var(--saddle);line-height:1;text-transform:uppercase;}
+  .colhead{font-family:'FS Koopman';font-weight:700;color:var(--iris);}
+  .colbody{font-family:'FS Koopman';font-weight:500;color:var(--indigo);line-height:1.6;}
+  /* s3 — our approach (4-column moves) */
+  #s3 .mv-l{position:absolute;font-family:'FS Koopman';font-weight:700;font-size:22px;color:var(--green);}
+  #s3 .mv-b{position:absolute;width:360px;font-family:'FS Koopman';font-weight:400;font-size:19px;color:#fff;line-height:1.5;}
+
+  /* check rows */
+  .chk{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .divline{position:absolute;height:2px;background:var(--line);}
+
+  /* scope pill */
+  .scope{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:26px;background:var(--green);
+    color:#fff;font-family:'FS Koopman';font-weight:700;font-size:13px;letter-spacing:.10em;}
+  .scope i{font-style:normal;margin:0 .5em;opacity:.7;}
+
+  /* agenda rows */
+  .ag-row{position:absolute;left:100px;width:1620px;display:flex;align-items:flex-start;gap:60px;}
+  .ag-row .num{font-size:86px;width:120px;flex:0 0 120px;}
+  .ag-row .t{font-family:'FS Koopman';font-weight:700;font-size:53px;color:var(--iris);letter-spacing:-.01em;line-height:1.1;}
+  .ag-row .d{font-family:'FS Koopman';font-weight:500;font-size:18px;color:var(--tmid);line-height:1.6;margin-top:6px;}
+
+  /* design elements */
+  .de-full{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;}
+  .tlabel{font-family:'FS Koopman';font-weight:700;font-size:13px;letter-spacing:.10em;color:var(--saddle);}
+  .samp-druk{font-family:'Druk Text';text-transform:uppercase;color:var(--indigo);line-height:1;letter-spacing:.01em;}
+  .samp-k{font-family:'FS Koopman';font-weight:700;color:var(--iris);line-height:1;}
+  /* wood-image quadrants (sliced from the 1920x1080 composite) */
+  .woodq{position:absolute;width:960px;height:540px;background:url(assets/img/de-wood-image.png) no-repeat;background-size:1920px 1080px;}
+  .woodq.tl{left:0;top:0;background-position:0 0;}
+  .woodq.tr{left:960px;top:0;background-position:-960px 0;}
+  .woodq.bl{left:0;top:540px;background-position:0 -540px;}
+  .woodq.br{left:960px;top:540px;background-position:-960px -540px;}
+  /* wood-grain columns (sliced into thirds) */
+  .grainc{position:absolute;top:0;width:640px;height:1080px;background:url(assets/img/de-wood-grain.png) no-repeat;background-size:1920px 1080px;}
+  .grainc.c1{left:0;background-position:0 0;}
+  .grainc.c2{left:640px;background-position:-640px 0;}
+  .grainc.c3{left:1280px;background-position:-1280px 0;}
+
+  /* landing browser frame */
+  #s5 .lpwin{position:absolute;left:240px;top:91px;width:1440px;height:898px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(11,5,40,.5);}
+  #s5 .lpwin iframe{width:1440px;height:898px;border:0;display:block;}
+
+  /* social carousel — first card centered, reel extends off the right edge */
+  .socreel{position:absolute;top:160px;left:656px;display:flex;gap:48px;will-change:transform;}
+  .socreel img{flex:0 0 auto;width:608px;height:760px;object-fit:cover;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.34);}
+
+  /* linkedin carousel — first card centered, numbered, reel extends off the right */
+  .lireel{position:absolute;top:220px;left:460px;display:flex;gap:70px;will-change:transform;}
+  .licard{flex:0 0 1000px;width:1000px;}
+  .licard img{width:1000px;height:590px;object-fit:cover;border-radius:12px;box-shadow:0 26px 60px rgba(11,5,40,.4);}
+  .licard .n{margin-top:20px;text-align:right;font-family:'FS Koopman';font-weight:700;font-size:20px;letter-spacing:.12em;color:var(--saddle);}
+
+  /* print ads */
+  #s8 .ad{position:absolute;top:196px;width:618px;height:800px;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(11,5,40,.45);}
+  #s8 .ad img{width:100%;height:100%;object-fit:cover;}
+  #s8 .cap{position:absolute;top:1018px;width:618px;text-align:center;font-family:'FS Koopman';font-weight:700;font-size:14px;letter-spacing:.10em;color:rgba(255,255,255,.7);}
+
+  /* thank you */
+  #s9 .ty{position:absolute;left:0;right:0;top:380px;text-align:center;font-family:'Druk Text';text-transform:uppercase;font-size:120px;color:var(--green);letter-spacing:.01em;}
+  #s9 .from{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:'FS Koopman';font-weight:700;font-size:22px;color:var(--white);}
+  #s9 .slogo{position:absolute;left:50%;top:680px;transform:translateX(-50%);width:420px;color:#fff;}
+  #s9 .slogo svg, #s9 .slogo img{width:100%;filter:brightness(0) invert(1);}
+
+  /* progress */
+  #progress{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:50;}
+  #progress .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:.3s;cursor:pointer;}
+  #progress .dot.on{background:var(--green);width:26px;border-radius:5px;}
+  #hint{position:fixed;bottom:18px;right:24px;color:rgba(255,255,255,.4);font-size:12px;font-family:'FS Koopman';z-index:50;letter-spacing:.04em;}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · TITLE -->
+  <section id="s1" class="slide bg-indigo active">
+    <img class="wm" src="assets/img/oak-tree-white.png" alt="">
+    <div class="eyebrow an">01 <i>///</i> MOCKUP DESIGNS</div>
+    <img class="logo an" src="assets/img/lob-logo-green-white.png" alt="Live Oak Bank">
+  </section>
+
+  <!-- 2 · THE ENGAGEMENT -->
+  <section id="s2" class="slide bg-cloud">
+    <div class="eyebrow an">02 <i>///</i> THE ENGAGEMENT</div>
+    <div class="el druk an" style="left:100px;top:170px;font-size:86px;color:var(--indigo);">The Ask</div>
+    <div class="el k an" style="left:100px;top:288px;width:1660px;font-weight:700;font-size:32px;color:var(--iris);line-height:1.25;">Live Oak asked us to mock up a few pieces, built in your existing brand guidelines with an elevated execution, to get a feel for what we can do.</div>
+
+    <!-- col 1: objective -->
+    <div class="el colhead an" style="left:100px;top:540px;font-size:28px;">The objective</div>
+    <div class="el k an" style="left:100px;top:600px;width:360px;font-weight:500;font-size:20px;color:var(--indigo);line-height:1.5;">A few mockups across web, social, and print that show our design capabilities, all within the Live Oak brand.</div>
+
+    <!-- col 2: creative direction -->
+    <div class="el colhead an" style="left:520px;top:540px;font-size:28px;">Creative direction</div>
+    <div class="el k an" style="left:520px;top:600px;width:360px;font-weight:500;font-size:20px;color:var(--indigo);line-height:1.5;">Existing brand guidelines, with an elevated execution. Your direction, our north star.</div>
+
+    <!-- col 3: our approach -->
+    <div class="el colhead an" style="left:940px;top:540px;font-size:28px;">Our approach</div>
+    <div class="el k an" style="left:940px;top:600px;width:360px;font-weight:500;font-size:20px;color:var(--indigo);line-height:1.5;">Study the brand first. Review and ideation to find opportunities, then push the creative before executing each piece.</div>
+
+    <!-- col 4: the deliverables -->
+    <div class="el colhead an" style="left:1360px;top:540px;font-size:28px;">The deliverables</div>
+    <div class="chk an" style="left:1360px;top:604px;">✓</div>
+    <div class="el k an" style="left:1392px;top:600px;width:420px;font-weight:700;font-size:20px;color:var(--iris-mid);line-height:1.15;">Brand Review &amp; Ideation</div>
+    <div class="chk an" style="left:1360px;top:658px;">✓</div>
+    <div class="el k an" style="left:1392px;top:654px;width:420px;font-weight:700;font-size:20px;color:var(--iris-mid);line-height:1.15;">Vertical Landing Page Mockup</div>
+    <div class="chk an" style="left:1360px;top:712px;">✓</div>
+    <div class="el k an" style="left:1392px;top:708px;width:420px;font-weight:700;font-size:20px;color:var(--iris-mid);line-height:1.15;">Organic Social Posts (3-4 Instagram)</div>
+    <div class="chk an" style="left:1360px;top:766px;">✓</div>
+    <div class="el k an" style="left:1392px;top:762px;width:420px;font-weight:700;font-size:20px;color:var(--iris-mid);line-height:1.15;">LinkedIn Background Images (3 variations)</div>
+    <div class="chk an" style="left:1360px;top:820px;">✓</div>
+    <div class="el k an" style="left:1392px;top:816px;width:420px;font-weight:700;font-size:20px;color:var(--iris-mid);line-height:1.15;">Print Ad Redesign (2 ads)</div>
+
+  </section>
+
+  <!-- 3 · OUR APPROACH -->
+  <section id="s3" class="slide bg-indigo">
+    <div class="eyebrow an">03 <i>///</i> OUR APPROACH</div>
+    <div class="el druk an" style="left:100px;top:150px;font-size:88px;line-height:1;"><span style="color:var(--green);">Elevated,</span><br><span style="color:#fff;">Not Reinvented.</span></div>
+    <div class="el k an" style="left:100px;top:366px;width:1640px;font-weight:700;font-size:27px;color:var(--oak);line-height:1.35;">Your brand is established and the guidelines are solid. We left the identity alone and focused on bringing the execution to life.</div>
+
+    <!-- four columns -->
+    <div class="mv-l an" style="left:100px;top:556px;">Lead with people</div>
+    <div class="mv-b an" style="left:100px;top:600px;">Your hero image works because people connect with people. We carry that human warmth past the homepage and into every layout.</div>
+
+    <div class="mv-l an" style="left:520px;top:556px;">Use the whole palette</div>
+    <div class="mv-b an" style="left:520px;top:600px;">Indigo and stark white earn trust, but run cool. We bring in green, iris, saddle and oak, the warmth already in your system.</div>
+
+    <div class="mv-l an" style="left:940px;top:556px;">Open up the layouts</div>
+    <div class="mv-b an" style="left:940px;top:600px;">One device repeats across the site: a small image with three icons stacked in the same spot. We give the identity room to be more imaginative.</div>
+
+    <div class="mv-l an" style="left:1360px;top:556px;">Balance the voice</div>
+    <div class="mv-b an" style="left:1360px;top:600px;">All-caps Druk commands attention, but can read as shouting. We pair it with FS Koopman so Live Oak stays authoritative and relatable.</div>
+  </section>
+
+  <!-- 4 · AGENDA -->
+  <section id="s4" class="slide bg-cloud">
+    <div class="eyebrow an">04 <i>///</i> AGENDA</div>
+    <div class="el druk an" style="left:100px;top:150px;font-size:86px;color:var(--indigo);">The Work</div>
+    <div id="agenda"></div>
+  </section>
+
+  <!-- 5a1 · DESIGN ELEMENTS — CURRENT TYPOGRAPHY (Live Oak homepage today) -->
+  <section id="sCT" class="slide bg-cloud">
+    <div class="eyebrow an">05 <i>///</i> DESIGN ELEMENTS · CURRENT TYPE</div>
+    <div class="el tlabel an" style="left:100px;top:210px;">LIVE SITE</div>
+    <div class="el druk an" style="left:100px;top:244px;font-size:40px;color:var(--indigo);">Their System Today</div>
+    <div class="el k an" style="left:100px;top:330px;width:392px;font-weight:500;font-size:18px;color:var(--iris);line-height:1.6;">A pragmatic two-typeface system — the same Druk Text and FS Koopman, on a hand-tuned ladder topping out at 72px, with FS Koopman Bold carrying the mid-level headings.</div>
+    <div class="el tlabel an" style="left:100px;top:500px;">SIZE TOKENS · PX</div>
+    <div class="el k an" style="left:100px;top:532px;width:392px;font-weight:700;font-size:15px;color:var(--tmid);letter-spacing:.03em;line-height:1.9;">10 · 12 · 13 · 14 · 18 · 20 · 22 · 24 · 26 · 28 · 32 · 36 · 40 · 64 · 72 · 96</div>
+
+    <div class="el tlabel an" style="left:560px;top:200px;">DRUK TEXT · HERO &amp; TITLES</div>
+    <div id="ct-primary" style="position:absolute;left:560px;top:252px;"></div>
+
+    <div class="el tlabel an" style="left:1180px;top:200px;">FS KOOPMAN · HEADINGS &amp; BODY</div>
+    <div id="ct-alt" style="position:absolute;left:1180px;top:252px;"></div>
+  </section>
+
+  <!-- 5a2 · DESIGN ELEMENTS — PROPOSED TYPOGRAPHY (our golden-ratio system) -->
+  <section id="sDEt" class="slide bg-cloud">
+    <div class="eyebrow an">05 <i>///</i> DESIGN ELEMENTS · PROPOSED TYPE</div>
+    <div class="el tlabel an" style="left:100px;top:210px;">TYPE SCALE</div>
+    <div class="el druk an" style="left:100px;top:244px;font-size:40px;color:var(--indigo);">Golden Ratio 1.618</div>
+    <div class="el k an" style="left:100px;top:330px;width:400px;font-weight:500;font-size:18px;color:var(--iris);line-height:1.6;">Two headline tracks on one scale — Primary in Druk Text for impact, Alt in FS Koopman for warmth.</div>
+
+    <div class="el tlabel an" style="left:560px;top:200px;">PRIMARY · DRUK TEXT</div>
+    <div id="dt-primary" style="position:absolute;left:560px;top:250px;"></div>
+
+    <div class="el tlabel an" style="left:1180px;top:200px;">ALT · FS KOOPMAN</div>
+    <div id="dt-alt" style="position:absolute;left:1180px;top:250px;"></div>
+
+    <div class="el tlabel an" style="left:100px;top:636px;">SUPPORTING · FS KOOPMAN</div>
+    <div id="dt-supp" style="position:absolute;left:100px;top:678px;width:390px;"></div>
+  </section>
+
+  <!-- 5b · DESIGN ELEMENTS — WOOD IMAGE (4 quadrants stagger in) -->
+  <section id="sDEi" class="slide bg-cloud">
+    <div class="woodq tl"></div><div class="woodq tr"></div><div class="woodq bl"></div><div class="woodq br"></div>
+  </section>
+
+  <!-- 5c · DESIGN ELEMENTS — WOOD GRAIN (3 columns stagger in) -->
+  <section id="sDEg" class="slide bg-cloud">
+    <div class="grainc c1"></div><div class="grainc c2"></div><div class="grainc c3"></div>
+  </section>
+
+  <!-- 6 · LANDING PAGE -->
+  <section id="s5" class="slide bg-iris">
+    <div class="lpwin an"><iframe id="lpframe" src="landing/index.html" title="Live Oak Bank landing page" scrolling="yes"></iframe></div>
+  </section>
+
+  <!-- 7 · ORGANIC SOCIAL (2 slides) + 8 · LINKEDIN (6 slides) are generated in JS and inserted here -->
+
+  <!-- 9 · PRINT ADS -->
+  <section id="s8" class="slide bg-iris">
+    <div class="eyebrow an">09 <i>///</i> PRINT ADS</div>
+    <div class="ad an" style="left:297px;"><img src="assets/img/print/lob_print-ad-01a.jpg" alt="Seniors Housing"></div>
+    <div class="cap an" style="left:297px;">SENIORS HOUSING</div>
+    <div class="ad an" style="left:1005px;"><img src="assets/img/print/lob_print-ad-02a.jpg" alt="Insurance"></div>
+    <div class="cap an" style="left:1005px;">INSURANCE</div>
+  </section>
+
+  <!-- 9 · THANK YOU -->
+  <section id="s9" class="slide bg-indigo">
+    <div class="eyebrow an">10 <i>///</i> WHAT'S NEXT</div>
+    <div class="ty an">Thank You!</div>
+    <div class="from an">from the team at</div>
+    <div class="slogo an"><img src="assets/img/springer-logo.svg" alt="Springer Studios"></div>
+  </section>
+
+</div>
+
+<div id="progress"></div>
+<div id="hint">← → to navigate</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+  // ----- build agenda rows -----
+  const AG=[
+    ['01','Design Elements','An exercise in consistency.'],
+    ['02','Vertical Landing Page','Industry-first, built to convert.'],
+    ['03','Organic Social','One content system, two voices.'],
+    ['04','LinkedIn Backgrounds','Company and employee, on-brand at scale.'],
+    ['05','Print Ads','Two redesigns that lead with one idea.'],
+  ];
+  const agenda=document.getElementById('agenda');
+  let ay=316;
+  AG.forEach(([n,t,d],i)=>{
+    const div=document.createElement('div');
+    const line=document.createElement('div'); line.className='divline an'; line.style.cssText=`left:100px;top:${ay}px;width:1620px;`;
+    agenda.appendChild(line);
+    const row=document.createElement('div'); row.className='ag-row an'; row.style.top=(ay+26)+'px';
+    row.innerHTML=`<div class="num">${n}</div><div><div class="t">${t}</div><div class="d">${d}</div></div>`;
+    agenda.appendChild(row);
+    ay+=139;
+  });
+
+  // ----- type scale specimens (full ramp, two tracks + supporting) -----
+  const SCALE=[['Display',86],['H1',68],['H2',53],['H3',42],['H4',33],['H5',26],['H6',20]];
+  function buildTrack(id,cls,scale){ const c=document.getElementById(id); if(!c) return; let y=0;
+    (scale||SCALE).forEach(([nm,sz])=>{ const r=document.createElement('div'); r.className='an';
+      r.style.cssText=`position:absolute;top:${y}px;left:0;display:flex;align-items:baseline;gap:16px;white-space:nowrap;`;
+      r.innerHTML=`<span style="font-family:'FS Koopman';font-weight:700;font-size:11px;letter-spacing:.05em;color:var(--saddle);flex:0 0 92px;">${sz} / ${nm.toUpperCase()}</span>`+
+        `<span class="${cls}" style="font-size:${sz}px;">Find a Way</span>`;
+      c.appendChild(r); y+=sz*1.04+12; });
+  }
+  buildTrack('dt-primary','samp-druk'); buildTrack('dt-alt','samp-k');
+  // Live Oak's CURRENT homepage type system (extracted from their theme CSS)
+  buildTrack('ct-primary','samp-druk',[['Hero',72],['Title',40],['Eyebrow',20]]);
+  buildTrack('ct-alt','samp-k',[['Subhead',20],['H3 / H4',18],['Body',16],['Button',14],['Small',13]]);
+  (function(){ const c=document.getElementById('dt-supp'); if(!c) return;
+    c.innerHTML=`<div class="an" style="font-family:'FS Koopman';font-weight:700;font-size:11px;letter-spacing:.05em;color:var(--saddle);margin-bottom:6px;">16 / BODY</div>`+
+      `<div class="an" style="font-family:'FS Koopman';font-weight:400;font-size:16px;line-height:1.6;color:var(--tmid);">Capital is just one way we invest in you — a small business loan isn't just about the money, it's about making the most of it.</div>`+
+      `<div class="an" style="margin-top:22px;font-family:'FS Koopman';font-weight:700;font-size:11px;letter-spacing:.05em;color:var(--saddle);margin-bottom:6px;">13 / CAPTION</div>`+
+      `<div class="an" style="font-family:'FS Koopman';font-weight:700;font-size:13px;letter-spacing:.10em;color:var(--indigo);">MEMBER FDIC · EQUAL HOUSING LENDER</div>`;
+  })();
+
+  // ----- generate social (2 carousels) + linkedin (1 carousel), inserted before Print -----
+  const stageEl=document.getElementById('stage');
+  const printSlide=document.getElementById('s8');
+
+  // SOCIAL — Version One (v01) and Version Two (v02), six cards each
+  [['01','Version One'],['02','Version Two']].forEach(([set,title])=>{
+    const sec=document.createElement('section');
+    sec.className='slide bg-iris'; sec.id='soc'+set;
+    let cards=''; for(let i=1;i<=6;i++) cards+=`<img class="gi" src="assets/img/social/lob_social-posts_${set}_post-0${i}.png">`;
+    sec.innerHTML=`<div class="eyebrow an">07 <i>///</i> ORGANIC SOCIAL – ${title.toUpperCase()}</div>`+
+      `<div class="socreel" data-reel data-step="656" data-max="5">${cards}</div>`;
+    stageEl.insertBefore(sec,printSlide);
+  });
+
+  // LINKEDIN — single carousel of all 18, first centered, numbered beneath in saddle
+  (function(){
+    const sec=document.createElement('section');
+    sec.className='slide bg-white'; sec.id='li';
+    let cards=''; for(let i=1;i<=18;i++){ const n=String(i).padStart(2,'0');
+      cards+=`<div class="licard"><img class="gi" src="assets/img/linkedin/lob-linkedin-${n}.jpg"><div class="n">${n}</div></div>`; }
+    sec.innerHTML=`<div class="eyebrow an">08 <i>///</i> LINKEDIN BACKGROUNDS</div>`+
+      `<div class="lireel" data-reel data-step="1070" data-max="17">${cards}</div>`;
+    stageEl.insertBefore(sec,printSlide);
+  })();
+
+  // ----- stage fit -----
+  const stage=document.getElementById('stage');
+  function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform=`translate(-50%,-50%) scale(${s})`; }
+  addEventListener('resize',fit); fit();
+
+  // ----- nav + animation -----
+  const slides=[...document.querySelectorAll('.slide')];
+  const prog=document.getElementById('progress');
+  slides.forEach((_,i)=>{ const d=document.createElement('div'); d.className='dot'; d.onclick=()=>show(i); prog.appendChild(d); });
+  const dots=[...prog.children];
+  let cur=0, carIndex=0;
+
+  function animate(slide){
+    const els=slide.querySelectorAll('.an');
+    const grid=slide.querySelectorAll('.gi');
+    gsap.killTweensOf([...els,...grid]);
+    const reel=slide.querySelector('[data-reel]'); if(reel) gsap.set(reel,{x:0});
+    gsap.set(els,{opacity:0,y:26});
+    gsap.to(els,{opacity:1,y:0,duration:.7,ease:'power3.out',stagger:.06});
+    if(grid.length){
+      gsap.set(grid,{opacity:0,y:34,scale:.95});
+      gsap.to(grid,{opacity:1,y:0,scale:1,duration:.6,ease:'power3.out',stagger:.045,delay:.15});
+    }
+    // landing page: live & scrollable — reset to top on each visit
+    if(slide.id==='s5'){ try{ document.getElementById('lpframe').contentWindow.scrollTo(0,0); }catch(e){} }
+    // title logo pop
+    if(slide.id==='s1'){ const lo=slide.querySelector('.logo'); gsap.fromTo(lo,{scale:.9,opacity:0},{scale:1,opacity:1,duration:1,ease:'power3.out'}); }
+    // thank you headline pop
+    if(slide.id==='s9'){ const ty=slide.querySelector('.ty'); gsap.fromTo(ty,{scale:.92,opacity:0},{scale:1,opacity:1,duration:.9,ease:'back.out(1.5)'}); }
+    // wood image: quadrants stagger TL → TR → BL → BR (~0.5s)
+    if(slide.id==='sDEi'){ const q=slide.querySelectorAll('.woodq'); gsap.killTweensOf(q); gsap.set(q,{opacity:0,scale:.9}); gsap.to(q,{opacity:1,scale:1,duration:.22,ease:'power2.out',stagger:.1}); }
+    // wood grain: columns stagger left → right
+    if(slide.id==='sDEg'){ const c=slide.querySelectorAll('.grainc'); gsap.killTweensOf(c); gsap.set(c,{opacity:0,x:-26}); gsap.to(c,{opacity:1,x:0,duration:.26,ease:'power2.out',stagger:.12}); }
+  }
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    cur=i; carIndex=0; animate(slides[i]);
+  }
+  // social carousel: scroll the reel right-to-left; return false at the ends to hand off to slide nav
+  function carouselStep(slide,dir){
+    const reel=slide.querySelector('[data-reel]'); if(!reel) return false;
+    const max=+reel.dataset.max, step=+reel.dataset.step, nx=carIndex+dir;
+    if(nx<0||nx>max) return false;
+    carIndex=nx; gsap.to(reel,{x:-(carIndex*step),duration:.7,ease:'power3.out'});
+    return true;
+  }
+  function next(){ if(!carouselStep(slides[cur],+1)) show(cur+1); }
+  function prev(){ if(!carouselStep(slides[cur],-1)) show(cur-1); }
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){next();e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){prev();e.preventDefault();}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+  });
+  stage.addEventListener('click',e=>{ if(e.clientX < innerWidth*0.25) prev(); else next(); });
+  show(0);
+</script>
+</body>
+</html>

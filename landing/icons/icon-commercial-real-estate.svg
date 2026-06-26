@@ -1,0 +1,32 @@
+<svg width="30" height="32" viewBox="0 0 30 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1456_14582)">
+<path d="M29 20.604L21 28.604" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29 16.6831L24.999 20.6841" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M24.683 21L21 24.683" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29.0017 12.7617L24.7627 16.9997" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29 8.84082L25 12.8408" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M24.837 13.0049L21 16.8409" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29.0001 4.9209L24.9121 9.0089" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29.0004 1L20.9844 9.016" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M25.079 1L21.002 5.077" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M21.1593 1L17.1593 5" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M17.2384 1L13.2384 5" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M13.3374 0.980957L9.31836 4.99996" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29.0003 28.4448L26.4453 30.9998" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M29.0004 24.5239L22.5244 30.9999" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M9 5V1H29V31H9" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 5H1V31H21V5Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.01953 9.00879H5.01953V13.0088H9.01953V9.00879Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.01953 17H5.01953V21H9.01953V17Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 9.00879H13V13.0088H17V9.00879Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 17H13V21H17V17Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 9.00879H21V13.0088H25V9.00879Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 17H21V21H25V17Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 25H9V31H13V25Z" stroke="#1ECD7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1456_14582">
+<rect width="30" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,24 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1629_11686)">
+<path d="M21.0565 22.9658L14.5635 29.4592" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M25.4997 14.5625L13.1461 26.9169" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M25.9348 10.167L11.7289 24.3739" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M17.9229 14.2197L10.3114 21.8316" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M25.0971 7.04492L19.2202 12.9221" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M14.007 14.1758L8.89417 19.2889" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M23.5813 4.60156L19.176 9.00716" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M12.3536 11.8701L7.47681 16.7472" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M21.5105 2.71191L16.8684 7.35431" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M18.8366 1.42676L6.32349 13.9407" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M15.2761 1.02734L6.05884 10.2455" stroke="#1ECD7D" stroke-miterlimit="10"/>
+<path d="M19.558 25.6532L22.3076 30.5856C22.6154 31.1378 23.3857 31.1378 23.6935 30.5856L29.9227 19.4112C30.604 18.1935 31 16.784 31 15.2761C31 11.5083 28.5477 8.32785 25.2171 7.32715" stroke="#1ECD7D" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M6.7645 7.32715C3.434 8.32785 1 11.5083 1 15.2761C1 16.784 1.3961 18.1936 2.0773 19.4113L8.3065 30.5857C8.6143 31.1379 9.3846 31.1379 9.6924 30.5857L12.442 25.6533" stroke="#1ECD7D" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M16.0007 1C10.4773 1 6.00073 5.6326 6.00073 11.3454C6.00073 13.2303 6.49583 14.9922 7.34753 16.5143L15.1345 30.4823C15.5193 31.1725 16.4822 31.1725 16.867 30.4823L24.654 16.5143C25.5056 14.9922 26.0008 13.2302 26.0008 11.3454C26.0008 5.6326 21.5241 1 16.0007 1Z" stroke="#1ECD7D" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M16.0007 14.75C18.0718 14.75 19.7507 13.0711 19.7507 11C19.7507 8.92893 18.0718 7.25 16.0007 7.25C13.9297 7.25 12.2507 8.92893 12.2507 11C12.2507 13.0711 13.9297 14.75 16.0007 14.75Z" stroke="#1ECD7D" stroke-width="2" stroke-miterlimit="10"/>
+</g>
+<defs>
+<clipPath id="clip0_1629_11686">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>
